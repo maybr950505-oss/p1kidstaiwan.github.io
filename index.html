@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>★P1KiDS快閃臺灣代購★ 價目試算器</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #fef3c7;
+      --accent-text: #92400e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 110px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #312e81, #4f46e5);
+      color: #ffffff;
+      text-align: center;
+      padding: 28px 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.2s;
+    }
+
+    .item-card.active {
+      border-color: var(--primary);
+      background-color: #fcfdff;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .badge-random {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .item-price {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 10px;
+    }
+
+    .member-box {
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .member-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .qty-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .qty-btn:active {
+      transform: scale(0.95);
+    }
+
+    .qty-val {
+      min-width: 20px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .random-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f1f5f9;
+      padding: 10px 14px;
+      border-radius: 8px;
+    }
+
+    .summary-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 24px;
+    }
+
+    .summary-section h2 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 150px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+      flex: 0.4;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .bottom-inner {
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .total-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .total-count {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .total-amount {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>★P1KiDS快閃臺灣代購★</h1>
+    <p>選擇品項、成員與數量，系統將自動計算總金額並產生訂單明細</p>
+  </header>
+
+  <div class="container">
+    <div id="product-list"></div>
+
+    <div class="summary-section">
+      <h2>📋 訂單明細預覽</h2>
+      <textarea id="order-summary" readonly placeholder="尚未選擇任何商品..."></textarea>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="copyOrder()">一鍵複製訂單明細</button>
+        <button class="btn btn-secondary" onclick="resetAll()">全部歸零</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <div class="total-info">
+        <span class="total-count">已選購 <strong id="total-qty">0</strong> 件商品</span>
+        <span class="total-amount">總計 NT$ <span id="total-price">0</span></span>
+      </div>
+      <button class="btn btn-primary" style="flex: 0 0 auto; padding: 12px 22px;" onclick="copyOrder()">複製明細</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">已複製訂單明細到剪貼簿！</div>
+
+  <script>
+    const MEMBERS = ["KYO", "TEO", "UNG", "TAK", "SHO", "SEOBY"];
+
+    const PRODUCTS = [
+      { id: 1, name: "1. STAR HUG PLUSH KEYRING 抱星娃絨毛鑰匙圈", price: 690, isRandom: false },
+      { id: 2, name: "2. STAR POUCH KEYRING 星星娃收納包鑰匙圈", price: 550, isRandom: false },
+      { id: 3, name: "3. RANDOM DANGLE PLUSH KEYRING {隨機} 吊掛絨毛星娃鑰匙圈", price: 350, isRandom: true },
+      { id: 4, name: "4. 3D STICKER 3D立體貼紙", price: 350, isRandom: false },
+      { id: 5, name: "5. STANDING STICKER 立體站立貼紙", price: 275, isRandom: false },
+      { id: 6, name: "6. ACRYLIC HAIR PIN 壓克力髮夾 (單成員2入)", price: 275, isRandom: false },
+      { id: 7, name: "7. DESK FIGURE 桌上公仔", price: 480, isRandom: false },
+      { id: 8, name: "8. RANDOM SMARTPHONE FIGURE 隨機手機趴趴公仔", price: 420, isRandom: true },
+      { id: 9, name: "9. BALL CAP 棒球帽", price: 960, isRandom: false },
+      { id: 10, name: "10. HOODIE 帽T", price: 2100, isRandom: false },
+      { id: 11, name: "11. RANDOM FLAT PVC KEYRING {隨機} 扁平 PVC 鑰匙圈", price: 250, isRandom: true },
+      { id: 12, name: "12. RANDOM ACRYLIC KEYRING {隨機} 壓克力鑰匙圈", price: 180, isRandom: true }
+    ];
+
+    const cart = {};
+
+    function renderProducts() {
+      const listEl = document.getElementById("product-list");
+      listEl.innerHTML = "";
+
+      PRODUCTS.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "item-card";
+        card.id = `card-${product.id}`;
+
+        let controlsHTML = "";
+        if (product.isRandom) {
+          const key = `${product.id}_RANDOM`;
+          cart[key] = 0;
+          controlsHTML = `
+            <div class="random-row">
+              <span class="member-name">隨機款式（不挑款）</span>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="updateQty('${key}', ${product.id}, -1)">-</button>
+                <span class="qty-val" id="qty-${key}">0</span>
+                <button class="qty-btn" onclick="updateQty('${key}', ${product.id}, 1)">+</button>
+              </div>
+            </div>
+          `;
+        } else {
+          const memberItems = MEMBERS.map(member => {
+            const key = `${product.id}_${member}`;
+            cart[key] = 0;
+            return `
+              <div class="member-box">
+                <span class="member-name">${member}</span>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="updateQty('${key}', ${product.id}, -1)">-</button>
+                  <span class="qty-val" id="qty-${key}">0</span>
+                  <button class="qty-btn" onclick="updateQty('${key}', ${product.id}, 1)">+</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+          controlsHTML = `<div class="members-grid">${memberItems}</div>`;
+        }
+
+        card.innerHTML = `
+          <div class="item-header">
+            <div class="item-title">
+              ${product.name}
+              ${product.isRandom ? '<span class="badge-random">隨機款</span>' : ''}
+            </div>
+            <div class="item-price">NT$ ${product.price.toLocaleString()}</div>
+          </div>
+          ${controlsHTML}
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function updateQty(key, productId, delta) {
+      const nextVal = (cart[key] || 0) + delta;
+      if (nextVal < 0) return;
+      cart[key] = nextVal;
+      document.getElementById(`qty-${key}`).textContent = nextVal;
+
+      const product = PRODUCTS.find(p => p.id === productId);
+      let hasSelected = false;
+      if (product.isRandom) {
+        hasSelected = cart[`${productId}_RANDOM`] > 0;
+      } else {
+        hasSelected = MEMBERS.some(m => cart[`${productId}_${m}`] > 0);
+      }
+      document.getElementById(`card-${productId}`).classList.toggle("active", hasSelected);
+
+      recalculate();
+    }
+
+    function recalculate() {
+      let totalQty = 0;
+      let totalPrice = 0;
+      const lines = ["★P1KiDS快閃臺灣代購★ 訂購明細", "------------------------------"];
+
+      PRODUCTS.forEach(product => {
+        if (product.isRandom) {
+          const qty = cart[`${product.id}_RANDOM`] || 0;
+          if (qty > 0) {
+            const sub = qty * product.price;
+            totalQty += qty;
+            totalPrice += sub;
+            lines.push(`${product.name} x${qty} = $${sub.toLocaleString()}`);
+          }
+        } else {
+          MEMBERS.forEach(member => {
+            const qty = cart[`${product.id}_${member}`] || 0;
+            if (qty > 0) {
+              const sub = qty * product.price;
+              totalQty += qty;
+              totalPrice += sub;
+              lines.push(`${product.name} [${member}] x${qty} = $${sub.toLocaleString()}`);
+            }
+          });
+        }
+      });
+
+      document.getElementById("total-qty").textContent = totalQty;
+      document.getElementById("total-price").textContent = totalPrice.toLocaleString();
+
+      const summaryEl = document.getElementById("order-summary");
+      if (totalQty === 0) {
+        summaryEl.value = "";
+      } else {
+        lines.push("------------------------------");
+        lines.push(`總件數：${totalQty} 件`);
+        lines.push(`總金額：NT$ ${totalPrice.toLocaleString()}`);
+        summaryEl.value = lines.join("
+");
+      }
+    }
+
+    function copyOrder() {
+      const text = document.getElementById("order-summary").value;
+      if (!text) {
+        showToast("請先選擇至少一項商品！");
+        return;
+      }
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("已複製訂單明細到剪貼簿！");
+      }).catch(() => {
+        const textarea = document.getElementById("order-summary");
+        textarea.select();
+        document.execCommand("copy");
+        showToast("已複製訂單明細到剪貼簿！");
+      });
+    }
+
+    function resetAll() {
+      Object.keys(cart).forEach(key => {
+        cart[key] = 0;
+        const el = document.getElementById(`qty-${key}`);
+        if (el) el.textContent = "0";
+      });
+      PRODUCTS.forEach(p => {
+        document.getElementById(`card-${p.id}`).classList.remove("active");
+      });
+      recalculate();
+      showToast("已清空所有數量");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
